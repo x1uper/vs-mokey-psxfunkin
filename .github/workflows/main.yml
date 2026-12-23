@@ -2,6 +2,9 @@ name: ISO
 
 on: [push, pull_request, workflow_dispatch]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     name: Psy-Q build
@@ -98,3 +101,23 @@ jobs:
         path: |
           funkin.bin
           funkin.cue
+
+    - name: Package ISO
+      if: github.event_name != 'pull_request'
+      run: zip -j vs-mokey-psxfunkin.zip funkin.bin funkin.cue
+
+    - name: Publish GitHub Release
+      if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+      uses: softprops/action-gh-release@v2
+      with:
+        tag_name: v1.0.0
+        name: Vs Mokey PSXFunkin
+        make_latest: true
+        overwrite_files: true
+        body: |
+          ISO de Vs Mokey (Krima Update) para PSXFunkin.
+          Descomprime el zip o usa funkin.bin + funkin.cue en un emulador de PS1 (DuckStation, etc.).
+        files: |
+          funkin.bin
+          funkin.cue
+          vs-mokey-psxfunkin.zip
