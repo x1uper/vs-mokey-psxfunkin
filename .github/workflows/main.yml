@@ -8,7 +8,7 @@ permissions:
 jobs:
   build:
     name: Psy-Q build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
     - name: Checkout
@@ -25,7 +25,7 @@ jobs:
       uses: actions/cache/restore@v3
       with:
         path: ffmpeg
-        key: ffmpeg-6.0-noasm
+        key: ffmpeg-6.0-noasm-u2404
 
     - name: Install and Build FFmpeg
       if: steps.cache-ffmpeg.outputs.cache-hit != 'true'
@@ -44,7 +44,7 @@ jobs:
       uses: actions/cache/save@v3
       with:
         path: ffmpeg
-        key: ffmpeg-6.0-noasm
+        key: ffmpeg-6.0-noasm-u2404
 
     - name: Move FFmpeg path
       run: |
