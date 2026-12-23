@@ -25,7 +25,7 @@ jobs:
       uses: actions/cache/restore@v3
       with:
         path: ffmpeg
-        key: ffmpeg-6.0
+        key: ffmpeg-6.0-noasm
 
     - name: Install and Build FFmpeg
       if: steps.cache-ffmpeg.outputs.cache-hit != 'true'
@@ -34,7 +34,7 @@ jobs:
         tar Jxf ffmpeg-6.0.tar.xz
 
         cd ffmpeg-6.0
-        sudo ./configure --prefix=../ffmpeg --enable-shared --disable-static --enable-small --disable-programs --disable-doc --disable-avdevice --disable-postproc --disable-avfilter --disable-network --disable-encoders --disable-hwaccels --disable-muxers --disable-bsfs --disable-devices --disable-filters --disable-mmx
+        sudo ./configure --prefix=../ffmpeg --enable-shared --disable-static --enable-small --disable-programs --disable-doc --disable-avdevice --disable-postproc --disable-avfilter --disable-network --disable-encoders --disable-hwaccels --disable-muxers --disable-bsfs --disable-devices --disable-filters --disable-asm --disable-x86asm
         make -j
         sudo make install
 
@@ -44,7 +44,7 @@ jobs:
       uses: actions/cache/save@v3
       with:
         path: ffmpeg
-        key: ffmpeg-6.0
+        key: ffmpeg-6.0-noasm
 
     - name: Move FFmpeg path
       run: |
